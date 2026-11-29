@@ -3,6 +3,7 @@ import {IS_PUBLIC_HOST} from './lib/config.js';
 import {DEFAULT_CONTENT} from './lib/defaults.js';
 import {FranchiseDetails} from './components/FranchiseDraft.jsx';
 import InquiryForm from './components/InquiryForm.jsx';
+import SiteFooter from './components/SiteFooter.jsx';
 
 export default function FranchisePage({content,navigate,onSubmitInquiry}){
  const c={...DEFAULT_CONTENT.sections.franchise,...content?.sections?.franchise};
@@ -26,6 +27,6 @@ export default function FranchisePage({content,navigate,onSubmitInquiry}){
     </section>
    </div>
   </main>
-  <footer className="franchise-page-footer"><small>금막창 가맹 안내는 검토용 예시이며 확정된 조건이 아닙니다.</small>{!IS_PUBLIC_HOST&&navigate&&<a href="/admin/inquiries" onClick={e=>go(e,'/admin/inquiries')}>관리자 문의 확인 (개발용)</a>}</footer>
+  <SiteFooter wordmark={content?.assets?.wordmark||DEFAULT_CONTENT.assets.wordmark} navigate={navigate} notice="금막창 가맹 안내는 검토용 예시이며 확정된 조건이 아닙니다."/>
  </div>;
 }
