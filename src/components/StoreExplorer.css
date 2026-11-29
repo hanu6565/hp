@@ -1,0 +1,54 @@
+/* 금막창 v11 StoreExplorer. 부모가 styles.css에 합침(컴포넌트에서 import하지 않음).
+   기준 셀렉터 .stores-story.store-explorer (클래스 2개 + 하위 1개 = 0,3,0)로
+   기존 .story-v7 .stores-story / .story-v7 .store-* (0,2,0) 규칙보다 항상 우선. */
+.story-v7 .stores-story.store-explorer,.stores-story.store-explorer{--se-paper:var(--paper,#F5EFE2);--se-ink:var(--ink,#241C10);--se-red:var(--red,#A10F0B);--se-black:var(--black,#0B0705);--se-line:var(--line,rgba(36,28,16,.22));background:var(--se-paper);color:var(--se-ink);border-top:1px solid var(--se-line);overflow-x:clip;max-width:100%;box-sizing:border-box}
+.stores-story.store-explorer *,.stores-story.store-explorer *::before,.stores-story.store-explorer *::after{box-sizing:border-box}
+.stores-story.store-explorer .store-explorer-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);max-width:1280px;margin:0 auto;align-items:start;min-width:0}
+.stores-story.store-explorer .store-explorer-picker{min-width:0;margin:0;padding:0;border:0}
+.stores-story.store-explorer .store-explorer-count{margin:0 0 14px;font-family:var(--serif,Georgia,serif);font-size:14px;letter-spacing:.18em;color:var(--se-red)}
+.stores-story.store-explorer .store-explorer-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.stores-story.store-explorer .store-explorer-list>li{margin:0;padding:0;min-width:0}
+.stores-story.store-explorer .store-explorer-option{appearance:none;-webkit-appearance:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num name" "num addr";column-gap:16px;row-gap:4px;align-items:baseline;width:100%;min-width:0;min-height:56px;margin:0;padding:18px 20px;font:inherit;text-align:left;color:var(--se-ink);background:transparent;border:1px solid var(--se-line);border-radius:0;cursor:pointer;transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+.stores-story.store-explorer .store-explorer-option:hover{border-color:var(--se-red)}
+.stores-story.store-explorer .store-explorer-option[aria-pressed="true"]{background:var(--se-red);border-color:var(--se-red);color:var(--se-paper)}
+.stores-story.store-explorer .store-explorer-option:focus{outline:none}
+.stores-story.store-explorer .store-explorer-option:focus-visible{outline:3px solid var(--se-ink);outline-offset:3px;box-shadow:0 0 0 2px var(--se-paper) inset}
+.stores-story.store-explorer .store-explorer-option-number{grid-area:num;font-family:var(--serif,Georgia,serif);font-size:22px;line-height:1;color:var(--se-red)}
+.stores-story.store-explorer .store-explorer-option[aria-pressed="true"] .store-explorer-option-number{color:var(--se-paper)}
+.stores-story.store-explorer .store-explorer-option-name{grid-area:name;font-size:20px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;min-width:0}
+.stores-story.store-explorer .store-explorer-option-address{grid-area:addr;font-size:13px;line-height:1.5;opacity:.72;overflow-wrap:anywhere;min-width:0}
+.stores-story.store-explorer .store-explorer-panel{min-width:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--se-black);background:var(--se-black)}
+.stores-story.store-explorer .store-explorer-map{position:relative;min-height:440px;background:rgba(185,124,16,.12);min-width:0}
+.stores-story.store-explorer .store-explorer-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.stores-story.store-explorer .store-explorer-details{min-width:0;padding:clamp(22px,2.6vw,36px);background:var(--se-black);color:var(--se-paper);border-left:4px solid var(--se-red);display:flex;flex-direction:column;gap:14px}
+.stores-story.store-explorer .store-explorer-detail-number{margin:0;font-family:var(--serif,Georgia,serif);font-size:34px;line-height:1;color:var(--se-paper);opacity:.55}
+.stores-story.store-explorer .store-explorer-name{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.25;color:var(--se-paper);overflow-wrap:anywhere}
+.stores-story.store-explorer .store-explorer-facts{margin:0;display:grid;gap:12px}
+.stores-story.store-explorer .store-explorer-fact{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;margin:0;padding-top:12px;border-top:1px solid rgba(245,239,226,.2)}
+.stores-story.store-explorer .store-explorer-fact dt{margin:0;font-size:12px;letter-spacing:.08em;line-height:1.9;opacity:.65}
+.stores-story.store-explorer .store-explorer-fact dd{margin:0;font-size:16px;line-height:1.7;overflow-wrap:anywhere;min-width:0}
+.stores-story.store-explorer .store-explorer-note dd{white-space:pre-line;opacity:.85}
+.stores-story.store-explorer .store-explorer-fact a,.stores-story.store-explorer .store-explorer-directions{color:var(--se-paper);text-decoration:underline;text-decoration-color:var(--se-red);text-decoration-thickness:2px;text-underline-offset:5px}
+.stores-story.store-explorer .store-explorer-directions{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;margin-top:6px;font-size:15px;letter-spacing:.04em;transition:color .22s ease}
+.stores-story.store-explorer .store-explorer-fact a:hover,.stores-story.store-explorer .store-explorer-directions:hover{color:#fff}
+.stores-story.store-explorer .store-explorer-fact a:focus-visible,.stores-story.store-explorer .store-explorer-directions:focus-visible{outline:3px solid var(--se-paper);outline-offset:3px}
+.stores-story.store-explorer .store-explorer-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.story-v7 .stores-story.store-explorer .store-explorer-empty,.stores-story.store-explorer .store-explorer-empty{max-width:1280px;margin:0 auto;padding:40px 24px;font-size:20px;text-align:center;border:1px dashed var(--se-line);color:var(--se-ink)}
+@media(max-width:1100px){.stores-story.store-explorer .store-explorer-panel{grid-template-columns:minmax(0,1fr)}.stores-story.store-explorer .store-explorer-map{min-height:380px}.stores-story.store-explorer .store-explorer-details{border-left:0;border-top:4px solid var(--se-red)}}
+@media(max-width:760px){
+.stores-story.store-explorer .store-explorer-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+.stores-story.store-explorer .store-explorer-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stores-story.store-explorer .store-explorer-option{grid-template-columns:minmax(0,1fr);grid-template-areas:"num" "name" "addr";row-gap:6px;padding:14px 12px;min-height:64px}
+.stores-story.store-explorer .store-explorer-option-number{font-size:16px}
+.stores-story.store-explorer .store-explorer-option-name{font-size:17px}
+.stores-story.store-explorer .store-explorer-option-address{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stores-story.store-explorer .store-explorer-map{min-height:0;height:auto;aspect-ratio:4/3.4}
+.stores-story.store-explorer .store-explorer-details{padding:20px}
+.stores-story.store-explorer .store-explorer-name{font-size:24px}
+.stores-story.store-explorer .store-explorer-fact{grid-template-columns:56px minmax(0,1fr)}
+.stores-story.store-explorer .store-explorer-fact dd{font-size:15px}
+.story-v7 .stores-story.store-explorer .store-explorer-empty,.stores-story.store-explorer .store-explorer-empty{font-size:17px;padding:30px 16px}
+}
+@media(max-width:339px){.stores-story.store-explorer .store-explorer-list{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.stores-story.store-explorer .store-explorer-option,.stores-story.store-explorer .store-explorer-directions,.stores-story.store-explorer .store-explorer-fact a{transition:none!important;animation:none!important}}
+html.user-reduced-motion .stores-story.store-explorer .store-explorer-option,html.user-reduced-motion .stores-story.store-explorer .store-explorer-directions,html.user-reduced-motion .stores-story.store-explorer .store-explorer-fact a{transition:none!important;animation:none!important}

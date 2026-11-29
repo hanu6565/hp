@@ -1,0 +1,11 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import App from './App.jsx';
+import './fonts.css';
+import './styles.css';
+import './components/NurukJourney.css';
+import './components/StoreExplorer.css';
+import './experience-v11.css';
+import './franchise-v15.css';
+import './components/SauceFan.css';
+createRoot(document.getElementById('root')).render(<App/>);

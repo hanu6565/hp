@@ -1,0 +1,44 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.env.GMHP_ROOT||process.cwd();
+const helper=await fs.readFile(path.join(root,'src/lib/sauce-fan.js'),'utf8');
+const {sauceFanProgress}=await import('data:text/javascript;base64,'+Buffer.from(helper).toString('base64'));
+const checks=[];
+for(const h of [640,760,844,900,1000]){
+ assert.equal(sauceFanProgress(h,h),0);
+ assert.equal(sauceFanProgress(h*.32,h),1);
+ let last=-1;
+ for(let top=h;top>=0;top-=2){const p=sauceFanProgress(top,h);assert(p>=last&&p>=0&&p<=1);last=p}
+ assert.equal(sauceFanProgress(h,h,true),1);
+ assert.equal(sauceFanProgress(0,h,true),1);
+}
+checks.push('Viewport-based progress is bounded and monotonic; reduced motion is fully open');
+assert(sauceFanProgress(650,900)<sauceFanProgress(500,900));
+assert.equal(sauceFanProgress(900,900),0);
+assert(Number.isFinite(sauceFanProgress(NaN,0)));
+checks.push('Scroll progress is reversible; bad inputs stay finite');
+const jsx=await fs.readFile(path.join(root,'src/components/SauceSelector.jsx'),'utf8');
+assert(jsx.includes('src={srcs[i]}')&&!jsx.includes('src={srcs[index]}'));
+assert(jsx.includes('names.map')&&jsx.includes('data-photo-mapping="matched"'));
+assert(jsx.includes("i<2?'actual':'ai-generated'"));
+checks.push('All three approved photo slots render concurrently with provenance mapping');
+assert(!/<button|onSelect|onPair|aria-pressed|살펴보기|읽는 소스|선택한 소스|이 소스와 한 점 고르기/.test(jsx));
+assert(jsx.includes('sauce-profile-list')&&jsx.includes("c['choice'+(i+1)+'Body']"));
+const menu=await fs.readFile(path.join(root,'src/components/MenuGallery.jsx'),'utf8');
+const site=await fs.readFile(path.join(root,'src/PublicSite.jsx'),'utf8');
+assert(!/<button|aria-pressed|오늘 고른 조합|조합 선택|메뉴 고르기|onSauceSelect/.test(menu));
+assert(!/chooseSauce|setSauce|onSauceSelect|selectedIndex=/.test(site));
+checks.push('All sauce descriptions are static; selection labels, CTAs, menu pairing, and their state removed');
+assert(jsx.includes("{passive:true}")&&jsx.includes('cancelAnimationFrame(raf)')&&jsx.includes('observer?.disconnect()'));
+checks.push('Scroll work is frame-throttled; event listeners and observer clean up');
+const css=await fs.readFile(path.join(root,'src/components/SauceFan.css'),'utf8');
+assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length);
+assert(css.includes('repeat(3,minmax(0,1fr))'));
+assert(css.includes('prefers-reduced-motion:reduce')&&css.includes('html.user-reduced-motion'));
+assert(!css.includes('position:sticky'));
+assert((await fs.readFile(path.join(root,'dist/styles.css'),'utf8')).includes('sauce-fan-card'));
+checks.push('Three-column mobile layout and both reduced-motion paths bundled; no pinned section');
+const result={version:23,type:'Source and pure scroll-math checks, not browser verification',checks,completedAt:new Date().toISOString()};
+await fs.writeFile(path.join(root,'SAUCE-FAN-LOCAL-TEST-RESULT.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify(result,null,2));

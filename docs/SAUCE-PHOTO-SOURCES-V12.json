@@ -1,0 +1,43 @@
+{
+  "version": 12,
+  "requestedAt": "2026-11-28T09:38:39.457Z",
+  "sources": [
+    {
+      "asset": "sauce-nuruk-salt-v12.webp",
+      "kind": "actual-user-photo",
+      "source": "C:\\Users\\user\\Desktop\\업체파일\\4. 금막창\\3. 사진\\260506_금막창\\웹용사이즈용량줄인파일\\５ (18)_1.jpg",
+      "attachmentExactMatch": true,
+      "dimensions": [
+        960,
+        1280
+      ]
+    },
+    {
+      "asset": "sauce-angelica-chili-v12.webp",
+      "kind": "actual-user-photo",
+      "source": "C:\\Users\\user\\Desktop\\업체파일\\4. 금막창\\3. 사진\\260506_금막창\\웹용사이즈용량줄인파일\\５ (27).jpg",
+      "attachmentExactMatch": true,
+      "dimensions": [
+        960,
+        1280
+      ]
+    },
+    {
+      "asset": "sauce-makjang-ai-v12.webp",
+      "kind": "ai-generated",
+      "original": "C:\\Users\\user\\.aside\\u\\0\\sessions\\2026-11-23_q5wLXeVcd46MKXwH\\artifacts\\imagegen-AiiTnGM77yS650Hq.png",
+      "references": [
+        "５ (27).jpg",
+        "image.png"
+      ],
+      "appearance": "주황빛의 부드러운 막장, 대파와 초록 고추. 첫 갈색 페이스트 시안은 폐기.",
+      "dimensions": [
+        960,
+        1280
+      ],
+      "disclosure": "AI 연출 이미지 · 실제 제품 사진 아님"
+    }
+  ],
+  "editing": "Real photos resized only with aspect ratio preserved. No retouching of ingredients or food. AI image generated with requested composition; not a real product photograph.",
+  "existingEdits": "Only known legacy stock sauce asset paths migrate; operator text/custom assets are preserved."
+}

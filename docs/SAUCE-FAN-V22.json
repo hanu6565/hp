@@ -1,0 +1,32 @@
+{
+  "version": 22,
+  "design": "Three approved portrait photos stack at center, spread into three equal columns with viewport scroll; all three remain visible after spread. No autoplay/carousel/scroll pin.",
+  "behavior": "Choose any photo to update only its story and menu pairing. Focus expands all three for keyboard access. System and site reduced-motion show a static row.",
+  "copyStatus": "Headings are proposals only. Existing heading not replaced pending user selection.",
+  "titleOptions": [
+    {
+      "id": 1,
+      "title": "세 가지 소스,\n골라 먹는 재미.",
+      "recommended": true
+    },
+    {
+      "id": 2,
+      "title": "소스가 바뀌면,\n한 점도 달라집니다."
+    },
+    {
+      "id": 3,
+      "title": "같은 막창도,\n취향 따라 다르게."
+    },
+    {
+      "id": 4,
+      "title": "잘 구운 막창에,\n취향을 더하다."
+    },
+    {
+      "id": 5,
+      "title": "오늘의 한 점,\n어떤 소스로 즐길까요."
+    }
+  ],
+  "sourceImagesUnchanged": true,
+  "nurukV21CorrectionsPreserved": true,
+  "productionDeployment": false
+}

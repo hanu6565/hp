@@ -1,0 +1,106 @@
+/* v11: section roles, semantic selection feedback, no new marketing claims. */
+.public-site.story-v11{--sans:'Pretendard Variable','Noto Sans KR',system-ui,sans-serif;font-family:var(--sans)}
+.public-site.story-v11 .brand-heading{font-family:var(--sans);font-weight:700;font-size:clamp(44px,4.8vw,68px);line-height:1.22;letter-spacing:-.04em}
+.public-site.story-v11 .chapter-intro{font-size:19px;line-height:1.85;max-width:720px}
+.public-site.story-v11 .chapter-footnote{opacity:1;color:var(--ink);font-size:13px;line-height:1.85}
+.public-site.story-v11 .menu-story .chapter-footnote{color:var(--paper);opacity:.82}
+.public-site.story-v11 [data-reveal]{transition:opacity .55s ease,transform .55s cubic-bezier(.16,.75,.2,1)}
+.story-v11 .wordmark-letter{transition:opacity .52s ease,transform .52s cubic-bezier(.16,.75,.2,1);transition-delay:var(--letter-delay,0ms)}
+.story-v11.motion-ready .brand-bridge{transition:opacity .52s ease}
+.story-v11.motion-ready .brand-bridge:not(.is-visible) .wordmark-letter{transform:translateY(12px)}
+.public-site.story-v11 .story-number{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.06em}
+.public-site.story-v11 button:focus-visible,.public-site.story-v11 a:focus-visible,.public-site.story-v11 summary:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+
+/* Sauce photographs remain an unnamed common group, not a fabricated mapping. */
+.story-v11 .sauce-selector-layout{display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:48px;align-items:start;max-width:1150px;margin:0 auto}
+.story-v11 .sauce-common-gallery{margin:0;min-width:0}
+.story-v11 .sauce-photo-frame{aspect-ratio:3/4;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(0,0,0,.05);border:1px solid var(--line)}
+.story-v11 .sauce-photo-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.story-v11 .sauce-common-gallery figcaption{display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.7;text-align:left;margin-top:12px;color:var(--ink)}
+.story-v11 .sauce-common-gallery figcaption strong{font-weight:700}
+.story-v11 .sauce-selector-panel{min-width:0}
+.story-v11 .sauce-selector-panel .sauce-choice-group{max-width:none;margin:0}
+.story-v11 .sauce-selector-panel .sauce-selected-story{max-width:none;margin:0;padding:32px 0 0;min-height:270px}
+.story-v11 .sauce-choice-group{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1150px;margin:0 auto;border-bottom:1px solid var(--line)}
+.story-v11 .sauce-choice-group button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;min-height:145px;padding:20px 12px;color:var(--ink);background:transparent;border:0;font:700 clamp(18px,2vw,27px)/1.5 var(--sans);letter-spacing:-.025em;cursor:pointer}
+.story-v11 .sauce-choice-group button[aria-pressed=true]{color:var(--red)}
+.story-v11 .sauce-choice-number{font:600 12px/1.4 var(--sans);letter-spacing:.06em}
+.story-v11 .sauce-choice-group small{font:500 12px/1.5 var(--sans)}
+.story-v11 .sauce-choice-mark{pointer-events:none;position:absolute;left:0;bottom:-1px;width:33.3333%;height:3px;background:var(--red);transform:translateX(calc(var(--sauce-index)*100%));transition:transform .22s ease}
+.story-v11 .sauce-selected-story{max-width:1150px;margin:0 auto;padding:45px 30px 0;min-height:270px;text-align:left}
+.story-v11 .sauce-selected-story h3{font:700 34px/1.35 var(--sans);letter-spacing:-.03em;margin:18px 0}
+.story-v11 .sauce-selected-story p{font-size:18px;line-height:1.9;margin:0;max-width:760px}
+.story-v11 .sauce-selected-story .underlined-link{margin-top:26px;min-height:44px;font-size:15px}
+.story-v11 .sauce-detail-enter{animation:sauce-detail-in .2s ease both}
+@keyframes sauce-detail-in{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* The combination remains beside the menu while browsing this section only. */
+.story-v11 .menu-selection-stage{max-width:1280px;margin:0 auto;position:relative}
+.public-site.story-v11 .menu-selection-summary{position:sticky;top:96px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:28px;margin:0 0 45px;padding:22px 0 20px;background:var(--black);border-top:1px solid rgba(245,239,226,.32);border-bottom:1px solid rgba(245,239,226,.32);max-width:none}
+.story-v11 .menu-summary-copy{min-width:0;flex:1}
+.story-v11 .menu-summary-copy>span{font-size:12px;line-height:1.5;color:var(--gold);letter-spacing:.06em}
+.public-site.story-v11 .menu-summary-copy p{font-size:23px;line-height:1.5;letter-spacing:-.025em;font-weight:600;margin:10px 0 0}
+.story-v11 .menu-sauce-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:0 1 480px}
+.story-v11 .menu-sauce-choices button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:10px 12px;min-height:62px;background:transparent;color:var(--paper);border:1px solid rgba(245,239,226,.3);border-radius:0;cursor:pointer;font:500 13px/1.5 var(--sans)}
+.story-v11 .menu-sauce-choices button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+.story-v11 .menu-sauce-choices button small{font-size:10px;line-height:1.3;color:var(--paper)}
+.story-v11 .menu-gallery .catalog-item{transition:border-color .2s}
+.story-v11 .menu-gallery .catalog-select img{transition:transform .22s ease}
+.story-v11 .menu-gallery .catalog-select:hover img{transform:scale(1.025)}
+.story-v11 .menu-gallery .is-picked .catalog-select img{transform:scale(1.025)}
+.story-v11 .menu-gallery .catalog-select h3{font-weight:700;letter-spacing:-.025em}
+.story-v11 .menu-gallery .catalog-pick{min-height:28px;line-height:1.7;font-weight:600}
+.story-v11 .menu-gallery .is-picked .catalog-pick{color:var(--paper)}
+.story-v11 .menu-story-backlink{max-width:1280px;margin:35px auto 85px;font-size:14px}
+.story-v11 .menu-gallery .side-menu-story h3{font-weight:700;font-size:31px}
+
+.story-v11 .franchise-phase-navigator{position:relative;padding-top:12px}
+.story-v11 .franchise-phase-track{position:absolute;left:0;right:0;top:0;height:3px;background:var(--line);overflow:hidden}
+.story-v11 .franchise-phase-track>span{display:block;height:100%;background:var(--red);transition:width .24s ease}
+.story-v11 .franchise-phase-button[aria-pressed=true]{box-shadow:inset 0 -3px var(--red)}
+.story-v11 .franchise-facts h3{font-weight:700;font-size:clamp(30px,3vw,42px)}
+.story-v11 .franchise-section-heading h3{font-weight:700;font-size:clamp(27px,3vw,38px)}
+
+@media(max-width:1100px) and (min-width:761px){.public-site.story-v11 .menu-selection-summary{gap:20px}.public-site.story-v11 .menu-summary-copy p{font-size:19px}.story-v11 .menu-sauce-choices{flex-basis:410px}.story-v11 .menu-sauce-choices button{padding:10px 8px;font-size:12px}}
+@media(max-width:760px){
+.public-site.story-v11 .brand-heading{font-size:clamp(32px,8.7vw,40px);line-height:1.25;letter-spacing:-.035em}
+.public-site.story-v11 .chapter-intro{font-size:17px;line-height:1.8;margin-top:24px}
+.public-site.story-v11 .chapter-heading{margin-bottom:40px}
+.public-site.story-v11 .chapter-footnote{font-size:12px;margin-top:30px}
+.story-v11 .sauce-selector-layout{grid-template-columns:1fr;gap:18px}.story-v11 .sauce-common-gallery{width:min(100%,340px);margin:0 auto}.story-v11 .sauce-common-gallery figcaption{font-size:11px;line-height:1.7;margin-top:10px}.story-v11 .sauce-selector-panel .sauce-selected-story{padding:24px 0 0}
+.story-v11 .sauce-choice-group button{min-height:138px;font-size:17px;padding:16px 8px;gap:11px;word-break:keep-all}.story-v11 .sauce-choice-group small{font-size:11px}.story-v11 .sauce-choice-number{font-size:11px}
+.story-v11 .sauce-selected-story{padding:30px 0 0;min-height:285px}.story-v11 .sauce-selected-story h3{font-size:26px;margin:16px 0}.story-v11 .sauce-selected-story p{font-size:16px;line-height:1.85}.story-v11 .sauce-selected-story .underlined-link{font-size:14px;margin-top:22px}
+.public-site.story-v11 .menu-selection-summary{top:70px;display:block;gap:0;padding:13px 0;margin-bottom:30px}.public-site.story-v11 .menu-summary-copy p{font-size:16px;line-height:1.55;margin:5px 0 0}.story-v11 .menu-summary-copy>span{font-size:11px}.story-v11 .menu-sauce-choices{margin-top:12px;gap:6px}.story-v11 .menu-sauce-choices button{font-size:12px;min-height:55px;padding:8px 5px;gap:4px}.story-v11 .menu-sauce-choices button small{font-size:10px}
+.story-v11 .menu-gallery .catalog-select h3{font-size:20px;line-height:1.5}.story-v11 .menu-gallery .catalog-select p{font-size:14px;line-height:1.8}.story-v11 .menu-gallery .catalog-number{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em}.story-v11 .menu-gallery .catalog-pick{font-size:12px}.story-v11 .menu-story-backlink{margin:25px 0 60px}.story-v11 .menu-gallery .side-menu-story h3{font-size:26px}
+.public-site.story-v11 .franchise-phases{grid-template-columns:1fr;overflow:visible;gap:8px;padding:0;scroll-snap-type:none}.story-v11 .franchise-phase-button{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:16px;min-height:64px;padding:14px 16px}.story-v11 .franchise-phase-button>span{font-size:23px}.story-v11 .franchise-phase-button strong{font-size:15px}.story-v11 .franchise-phase-detail{min-height:225px}.story-v11 .franchise-facts h3{font-size:30px}
+}
+@media(max-width:760px) and (max-height:700px){.public-site.story-v11 .menu-selection-summary{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){.public-site.story-v11 [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}.story-v11 .sauce-detail-enter{animation:none!important}.story-v11 .sauce-choice-mark,.story-v11 .franchise-phase-track>span,.story-v11 .menu-gallery .catalog-select img,.story-v11 .wordmark-letter{transition:none!important;animation:none!important}.story-v11 .wordmark-letter,.story-v11 .menu-gallery .catalog-select img{transform:none!important}}
+html.user-reduced-motion .public-site.story-v11 [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}html.user-reduced-motion .story-v11 .sauce-detail-enter{animation:none!important}html.user-reduced-motion .story-v11 .sauce-choice-mark,html.user-reduced-motion .story-v11 .franchise-phase-track>span,html.user-reduced-motion .story-v11 .menu-gallery .catalog-select img,html.user-reduced-motion .story-v11 .wordmark-letter{transition:none!important;animation:none!important}html.user-reduced-motion .story-v11 .menu-gallery .catalog-select img{transform:none!important}
+
+/* Selection has an explicit word as well as colour. */
+.stores-story.store-explorer .store-explorer-option-state{grid-column:2;font-size:11px;line-height:1.5;margin-top:3px}.stores-story.store-explorer .store-explorer-count,.stores-story.store-explorer .store-explorer-option-number,.stores-story.store-explorer .store-explorer-detail-number{font-family:var(--sans);font-weight:600;letter-spacing:.04em}@media(max-width:760px){.stores-story.store-explorer .store-explorer-option-state{grid-column:1}}
+
+/* Mobile names wrap inside the actual button, never over neighbouring choices. */
+.story-v11 .sauce-choice-group button>span:not(.sauce-choice-number){min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}.stores-story.store-explorer .store-explorer-option-address{opacity:.9}.story-v11 .nj-progress-num,.story-v11 .nj-step-number,.story-v11 .menu-gallery .catalog-number{font-family:var(--sans);font-weight:600}.public-site.story-v11 .nuruk-journey .nj-step p{line-height:1.85}.public-site.story-v11 .nj-time-line{font-size:clamp(150px,min(15vw,24svh),228px)}@media(max-width:760px){.public-site.story-v11 .nj-time-line{font-size:clamp(132px,41vw,180px)}}
+
+/* v12: the choice precedes its photo on phones; one selected photo, never a carousel. */
+.story-v11 .sauce-selector-layout{grid-template-rows:auto 1fr;row-gap:0}.story-v11 .sauce-selector-layout>.sauce-choice-group{grid-column:2;grid-row:1;width:100%;max-width:none;margin:0}.story-v11 .sauce-selector-layout>.sauce-common-gallery{grid-column:1;grid-row:1 / span 2}.story-v11 .sauce-selector-layout>.sauce-selected-story{grid-column:2;grid-row:2;max-width:none;width:100%;margin:0;padding:32px 0 0;align-self:start}
+@media(max-width:760px){.story-v11 .sauce-selector-layout{grid-template-rows:auto auto auto;row-gap:18px}.story-v11 .sauce-selector-layout>.sauce-choice-group{grid-column:1;grid-row:1}.story-v11 .sauce-selector-layout>.sauce-common-gallery{grid-column:1;grid-row:2}.story-v11 .sauce-selector-layout>.sauce-selected-story{grid-column:1;grid-row:3;padding:0}}
+
+@media(min-width:761px) and (max-width:1000px){.story-v11 .sauce-selector-layout{grid-template-columns:minmax(240px,40%) minmax(0,1fr);column-gap:28px}}
+
+/* v13: user-supplied real interiors, preserving the existing arched frame. */
+.franchise-draft .franchise-interior-picture{display:block;width:100%;height:100%}.franchise-draft .franchise-interior-picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 65%}@media(max-width:760px){.franchise-draft .franchise-interior-picture img{object-position:50% 42%}}
+
+/* v17: increase only the bottom hero caption by 3pt (4 CSS px). */
+.public-site.story-v11 .hero-pin .hero-caption p{font-size:calc(1em + 3pt)}
+
+@media(max-width:400px){.public-site.story-v11 .hero-pin .hero-caption{padding-right:48px}}
+
+/* v18: approved narrative copy, without changing the reading rail or photos. */
+.public-site.story-v11 .nuruk-journey .nj-step p,.public-site.story-v11 .nuruk-journey .nj-step h3,.public-site.story-v11 .nuruk-journey .nuruk-making-time h4{white-space:pre-line}.public-site.story-v11 .nuruk-journey .nj-step .nuruk-to-sauces{margin:28px 0 0;font-weight:700;color:var(--red);font-size:clamp(19px,2vw,25px);line-height:1.7}
+
+/* v19: larger desktop header logo; centered caption grouped above dish status. Mobile is unchanged. */
+@media(min-width:761px){.public-site.story-v11>.header .brand img{height:68px;width:auto;max-width:none;display:block}.public-site.story-v11 .hero-pin .hero-caption{left:50%;right:auto;top:76%;bottom:auto;width:max-content;max-width:calc(100% - 48px);padding:0;transform:translateX(-50%);text-align:center}.public-site.story-v11 .hero-pin .hero-caption p{max-width:none;margin:0}.public-site.story-v11 .hero-sequence-status{top:calc(76% + 48px)}}
+@media(min-width:761px) and (max-height:640px){.public-site.story-v11 .hero-pin .hero-caption{top:calc(76% + 16px)}.public-site.story-v11 .hero-sequence-status{top:calc(76% + 60px)}}

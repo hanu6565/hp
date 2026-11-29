@@ -1,0 +1,35 @@
+{
+  "version": 13,
+  "sourceAttachments": [
+    {
+      "source": "KakaoTalk_20260703_223030365_12.jpg",
+      "asset": "interior-wide-v13.webp",
+      "original": [
+        4608,
+        3072
+      ],
+      "dimensions": [
+        1600,
+        1067
+      ],
+      "bytes": 184172
+    },
+    {
+      "source": "KakaoTalk_20260703_223030365_11.jpg",
+      "asset": "interior-portrait-v13.webp",
+      "original": [
+        3072,
+        4608
+      ],
+      "dimensions": [
+        960,
+        1440
+      ],
+      "bytes": 132412
+    }
+  ],
+  "referenceScreenshot": "image-1ea8611e-c977-4e5c-92eb-7a229ead3807.png",
+  "mapping": "wide on desktop, portrait at max-width 760px",
+  "editing": "Resize and WebP compression only. No AI generation or retouching. Existing arched frame retained.",
+  "legacy": "Only unchanged /assets/interior.jpg default migrates; operator custom images and copy preserved."
+}

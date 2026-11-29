@@ -1,0 +1,41 @@
+/* 가맹문의 관리 (Inquiries.jsx) */
+.inq { min-width: 0; }
+.inq-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.inq-stat { text-align: left; cursor: pointer; font: inherit; color: inherit; display: flex; flex-direction: column; gap: 4px; }
+.inq-stat.is-active { outline: 2px solid currentColor; outline-offset: -2px; }
+.inq-stat:focus-visible { outline: 3px solid #2f5d8a; outline-offset: 2px; }
+.inq-filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
+.inq-hint { font-size: 0.875rem; opacity: 0.8; margin: 4px 0; }
+.inq-table-wrap { overflow-x: auto; overscroll-behavior-x: contain; max-width: 100%; }
+.inq-table { min-width: 560px; }
+.inq-table th, .inq-table td { white-space: nowrap; text-align: left; }
+.inq-st--new { background: #fdecea; color: #8c1d18; }
+.inq-st--contacted { background: #e6eef6; color: #1f4568; }
+.inq-st--completed { background: #eaf1d8; color: #3f4d14; }
+.inq-st--closed { background: #ece7de; color: #4a443b; }
+.inq-saved { color: #3f4d14; margin: 4px 0; }
+.inq-status-msg { min-height: 1.2em; }
+.inq-break { overflow-wrap: anywhere; }
+.inq-phone { font-variant-numeric: tabular-nums; font-weight: 600; margin-right: 6px; }
+.inq-nav-badge { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 10px; background: #b3261e; color: #fff; font-size: 0.75rem; line-height: 20px; text-align: center; }
+
+.inq-dialog { border: 0; padding: 0; border-radius: 12px; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); background: #fbf8f1; color: #1e1a16; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); overflow: hidden; }
+.inq-dialog--small { width: min(440px, calc(100vw - 24px)); }
+.inq-dialog::backdrop { background: rgba(20, 14, 10, 0.55); }
+.inq-dialog-inner { display: flex; flex-direction: column; gap: 12px; padding: 18px; max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; }
+.inq-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inq-dialog-head h2, .inq-dialog-inner > h2 { margin: 0; font-size: 1.15rem; }
+.inq-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.inq-dialog-foot--split { justify-content: space-between; }
+.inq-foot-right { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.inq-dl { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 12px; margin: 0; }
+.inq-dl dt { font-weight: 600; opacity: 0.75; }
+.inq-dl dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .inq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inq-filters { grid-template-columns: minmax(0, 1fr); }
+  .inq-dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .inq-dl dd { margin-bottom: 8px; }
+  .inq-dialog-inner { padding: 14px; }
+}

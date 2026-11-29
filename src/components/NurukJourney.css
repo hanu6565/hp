@@ -1,0 +1,92 @@
+/* v11 NurukJourney: 누룩 여정 (PC sticky 사진+48+읽기 위치 / 모바일 세로 흐름)
+   모든 선택자는 .nuruk-journey 범위. 기존 .nuruk-sticky/.nuruk-step 규칙과 겹치지 않도록 nj-* 클래스 사용.
+   본문 텍스트는 활성/비활성과 관계없이 항상 opacity 1. reveal은 제목(h2)과 대표사진(.nj-photo)만. */
+.nuruk-journey{--nj-top:116px;--nj-read-gap:24px}
+.nuruk-journey .nj-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nuruk-journey .nj-layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:100px;align-items:start}
+
+/* 왼쪽 레일: 사진 -> 48 -> 3단계 읽기 위치 */
+.nuruk-journey .nj-rail{position:sticky;top:var(--nj-top);min-width:0}
+.nuruk-journey .nj-figure{margin:0}
+.nuruk-journey .nj-photo{overflow:hidden;background:rgba(36,28,16,.06)}
+.nuruk-journey .nj-photo img{display:block;width:100%;height:clamp(200px,calc(100vh - 540px),400px);height:clamp(200px,calc(100svh - 540px),400px);object-fit:cover}
+.nuruk-journey .nj-time{display:block;padding:18px 0 10px;background:var(--paper)}
+.nuruk-journey .nj-time-line{display:flex;align-items:baseline;gap:12px;font-size:clamp(104px,min(11vw,17vh),176px);font-size:clamp(104px,min(11vw,17svh),176px);line-height:1}
+.nuruk-journey .nj-time .nuruk-counter{font-family:"Geum Bold",var(--sans);font-size:inherit;line-height:1;font-weight:400;font-synthesis:none;letter-spacing:-.06em;color:var(--red);font-variant-numeric:tabular-nums;display:inline-flex;white-space:nowrap}
+.nuruk-journey .nj-time-unit{font-family:var(--sans);font-size:22px;line-height:1.4;font-weight:500;color:var(--ink)}
+.nuruk-journey .nj-time-label{display:block;margin-top:6px;font-size:17px;line-height:1.6;letter-spacing:.06em;font-weight:500;color:var(--ink)}
+
+.nuruk-journey .nj-progress{margin-top:14px}
+.nuruk-journey .nj-progress ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nuruk-journey .nj-progress li{margin:0;min-width:0}
+.nuruk-journey .nj-progress-button{appearance:none;-webkit-appearance:none;display:flex;align-items:baseline;gap:8px;width:100%;min-height:48px;padding:12px 2px 8px;margin:0;background:transparent;border:0;border-top:2px solid var(--line);border-radius:0;color:var(--ink);font:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer;transition:border-color .25s ease,color .25s ease}
+.nuruk-journey .nj-progress-num{font-family:var(--serif);font-size:18px;line-height:1;color:rgba(36,28,16,.55);transition:color .25s ease}
+.nuruk-journey .nj-progress-label{font-weight:500;white-space:nowrap}
+.nuruk-journey .nj-progress-button:hover{border-top-color:rgba(161,15,11,.5)}
+.nuruk-journey .nj-progress-button[aria-current="step"]{border-top-color:var(--red);color:var(--red)}
+.nuruk-journey .nj-progress-button[aria-current="step"] .nj-progress-num{color:var(--red)}
+.nuruk-journey .nj-progress-button[aria-current="step"] .nj-progress-label{font-weight:700}
+.nuruk-journey .nj-progress-button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* 오른쪽 본문: 번호 + 세로선 */
+.nuruk-journey .nj-chapters{min-width:0}
+.nuruk-journey .nj-step{position:relative;min-height:350px;padding:32px 0 65px 64px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--nj-top) + var(--nj-read-gap))}
+.nuruk-journey .nj-step::before{content:"";position:absolute;left:18px;top:76px;bottom:0;width:1px;background:var(--line);transition:background-color .25s ease}
+.nuruk-journey .nj-step[data-active="true"]::before{left:17px;width:3px;background:var(--red)}
+.nuruk-journey .nj-step-number{position:absolute;left:0;top:30px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-family:var(--serif);font-size:17px;line-height:1;color:rgba(36,28,16,.6);transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.nuruk-journey .nj-step[data-active="true"] .nj-step-number{background:var(--red);border-color:var(--red);color:var(--paper)}
+.nuruk-journey .nj-step h3{font-size:30px;line-height:1.45;font-weight:600;margin:0 0 26px;color:var(--ink)}
+.nuruk-journey .nj-step p{font-size:19px;line-height:1.95;margin:0;opacity:1}
+.nuruk-journey .nj-step .nuruk-depth{margin-top:25px;color:var(--red)}
+.nuruk-journey .nj-step .nuruk-history-source{display:inline-block;margin-top:15px}
+.nuruk-journey .nj-step .nuruk-making-time{margin-top:32px;padding-top:25px;border-top:1px solid var(--line)}
+.nuruk-journey .nj-step .nuruk-making-time h4{font-size:21px;line-height:1.5;font-weight:600;color:var(--red);margin:0 0 18px}
+.nuruk-journey .nj-step .nuruk-finish{display:block;width:100%;height:260px;object-fit:cover;margin-top:32px}
+.nuruk-journey .nj-step:focus{outline:none}
+.nuruk-journey .nj-step:focus-visible,.nuruk-journey .nj-step[data-jump-focus="true"]:focus{outline:2px solid var(--red);outline-offset:6px}
+
+@media(max-width:1100px) and (min-width:761px){
+ .nuruk-journey .nj-layout{gap:45px}
+ .nuruk-journey .nj-step{padding-left:56px}
+ .nuruk-journey .nj-progress-button{font-size:14px;gap:6px}
+}
+
+/* 낮은 PC 창: 레일이 화면보다 커지지 않도록 sticky 해제 */
+@media(min-width:761px) and (max-height:620px){
+ .nuruk-journey .nj-rail{position:relative;top:0}
+}
+
+/* 모바일 360~430: sticky 해제, 이미지 -> 48 -> 진행 버튼 -> 세로 본문 */
+@media(max-width:760px){
+ .nuruk-journey{--nj-top:70px;--nj-read-gap:16px}
+ .nuruk-journey .nj-layout{display:block}
+ .nuruk-journey .nj-rail{position:relative;top:0;margin-bottom:40px}
+ .nuruk-journey .nj-photo img{height:clamp(240px,72vw,320px)}
+ .nuruk-journey .nj-time{padding:16px 0 6px}
+ .nuruk-journey .nj-time-line{font-size:clamp(112px,34vw,160px);gap:10px}
+ .nuruk-journey .nj-time-unit{font-size:20px}
+ .nuruk-journey .nj-time-label{font-size:16px;margin-top:4px}
+ .nuruk-journey .nj-progress{margin-top:12px}
+ .nuruk-journey .nj-progress ol{gap:8px}
+ .nuruk-journey .nj-progress-button{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0 6px;font-size:14px}
+ .nuruk-journey .nj-progress-num{font-size:16px}
+ .nuruk-journey .nj-step{min-height:0;padding:25px 0 50px 48px}
+ .nuruk-journey .nj-step::before{left:15px;top:62px}
+ .nuruk-journey .nj-step[data-active="true"]::before{left:14px}
+ .nuruk-journey .nj-step-number{top:22px;width:32px;height:32px;font-size:15px}
+ .nuruk-journey .nj-step h3{font-size:25px;margin:0 0 20px}
+ .nuruk-journey .nj-step p{font-size:17px}
+ .nuruk-journey .nj-step .nuruk-making-time{margin-top:27px;padding-top:23px}
+ .nuruk-journey .nj-step .nuruk-making-time h4{font-size:20px}
+ .nuruk-journey .nj-step .nuruk-finish{height:230px}
+ .nuruk-journey .nj-step:focus-visible,.nuruk-journey .nj-step[data-jump-focus="true"]:focus{outline-offset:4px}
+}
+
+/* 모션 축소(시스템/사용자): 전환 없음, 즉시 표시 */
+.nuruk-journey.nj-motion-off .nj-progress-button,.nuruk-journey.nj-motion-off .nj-progress-num,.nuruk-journey.nj-motion-off .nj-step::before,.nuruk-journey.nj-motion-off .nj-step-number{transition:none!important}
+.nuruk-journey.nj-motion-off [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+html.user-reduced-motion .nuruk-journey [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ .nuruk-journey .nj-progress-button,.nuruk-journey .nj-progress-num,.nuruk-journey .nj-step::before,.nuruk-journey .nj-step-number{transition:none!important}
+ .nuruk-journey [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+}

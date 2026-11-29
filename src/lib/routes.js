@@ -1,0 +1,3 @@
+// Public and local-file routes share the same navigation contract.
+export function normalizeAppRoute(value){const raw=String(value||'/').split(/[?#]/)[0];const path=raw.length>1?raw.replace(/\/+$/,''):raw;return path==='/franchise'||path==='/admin'||path.startsWith('/admin/')?path:'/'}
+export function routeFromLocation(loc,initial='/',current='/'){const offline=loc.protocol==='blob:'||loc.protocol==='file:';if(!offline)return normalizeAppRoute(loc.pathname);const hash=String(loc.hash||'');if(hash.startsWith('#/'))return normalizeAppRoute(hash.slice(1));return normalizeAppRoute(hash?current:initial)}

@@ -1,0 +1,12 @@
+{
+  "version": 23,
+  "userRequest": "살펴보기/읽는 소스 삭제, 이 소스와 한 점 고르기 시스템 제거",
+  "implementation": "Static photo/name figures and three always-readable descriptions. Desktop aligned columns; mobile readable stacked descriptions under simultaneous three-photo row. Static five-item menu catalog. Scroll spread retained.",
+  "notChanged": [
+    "Approved sauce and menu photos",
+    "Nuruk v21 fact corrections",
+    "Existing headings; proposed alternatives still unselected",
+    "Franchise inquiry and store map"
+  ],
+  "deployment": "Local preview only"
+}

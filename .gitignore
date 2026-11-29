@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+미리보기.html
+관리자-미리보기.html
+BUILD-RESULT.json
+vendor/packages/
+*.log
+.DS_Store
+.browser-qa-complete.json

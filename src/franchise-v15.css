@@ -1,0 +1,69 @@
+/* v15 franchise page + inquiry widget. Scoped to avoid disturbing story-v7/v11 frames. */
+.franchise-page{--paper:#F5EFE2;--ink:#241C10;--red:#A10F0B;--black:#0B0705;min-height:100vh;background:var(--paper);color:var(--ink);overflow-x:hidden}
+.franchise-page *,.franchise-page *::before,.franchise-page *::after{box-sizing:border-box}
+.franchise-page [data-reveal]{opacity:1!important;transform:none!important}
+.franchise-page-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,48px);background:var(--black);color:var(--paper)}
+.franchise-page-header a{color:inherit;text-decoration:none}
+.franchise-page-brand{font-weight:800;font-size:1.25rem;letter-spacing:.04em}
+.franchise-page-header nav{display:flex;gap:16px;font-size:.95rem}
+.franchise-page-header nav a{padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.franchise-page-header nav a:hover,.franchise-page-header nav a:focus-visible{border-color:var(--red)}
+.franchise-page-main{max-width:1180px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(16px,4vw,48px)}
+.franchise-page-intro{max-width:720px;margin-bottom:clamp(24px,4vw,48px)}
+.franchise-page-intro h1{margin:.2em 0 .3em;font-size:clamp(2rem,7vw,3.6rem);line-height:1.1;color:var(--ink);word-break:keep-all}
+.franchise-page .eyebrow{color:var(--red);font-weight:700;letter-spacing:.08em;margin:0}
+.franchise-page-lead{font-size:1.05rem;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.franchise-page-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.franchise-page-widget{order:-1;background:#fff9ec;border:1px solid var(--ink);border-top:4px solid var(--red);padding:20px;scroll-margin-top:12px;min-width:0}
+.franchise-page-widget h2,.franchise-page-details>h2{margin:0 0 14px;font-size:clamp(1.3rem,4.5vw,1.9rem);line-height:1.25;word-break:keep-all}
+.franchise-page-details{min-width:0}
+@media (min-width:961px){.franchise-page-grid{grid-template-columns:minmax(0,1fr) 380px;gap:48px}.franchise-page-widget{order:0;grid-column:2;grid-row:1;position:sticky;top:20px}.franchise-page-details{grid-column:1;grid-row:1}}
+.franchise-page .franchise-details-body{display:grid;gap:28px;min-width:0}
+.franchise-page .franchise-details-body h3,.franchise-page .franchise-details-body h4{margin:.3em 0;line-height:1.3;word-break:keep-all}
+.franchise-page .franchise-details-body p{line-height:1.65;overflow-wrap:anywhere}
+.franchise-page .franchise-facts,.franchise-page .franchise-support-grid,.franchise-page .franchise-bottom-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:700px){.franchise-page .franchise-facts,.franchise-page .franchise-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.franchise-page .franchise-facts article,.franchise-page .franchise-support-grid article,.franchise-page .franchise-phase-detail{border:1px solid rgba(36,28,16,.35);padding:16px;background:rgba(255,255,255,.4);min-width:0}
+.franchise-page .franchise-mini-label,.franchise-page .franchise-support-number{color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:.06em}
+.franchise-page .franchise-supply-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.franchise-page .franchise-supply-flow span{padding:8px 12px;border:1px solid var(--ink)}
+.franchise-page .franchise-supply-flow .supply-arrow{border:0;padding:0;color:var(--red)}
+.franchise-page .franchise-phases{display:flex;flex-wrap:wrap;gap:8px}
+.franchise-page .franchise-phase-button{flex:1 1 120px;min-height:44px;text-align:left;padding:10px;background:transparent;color:var(--ink);border:1px solid var(--ink);font:inherit;cursor:pointer;display:grid;gap:2px;min-width:0}
+.franchise-page .franchise-phase-button[aria-pressed="true"]{background:var(--black);color:var(--paper);border-color:var(--black)}
+.franchise-page .franchise-phase-track{height:3px;background:rgba(36,28,16,.2);margin-bottom:12px}
+.franchise-page .franchise-phase-track span{display:block;height:100%;background:var(--red)}
+.franchise-page .franchise-cost{overflow-x:auto;min-width:0}
+.franchise-page table{width:100%;border-collapse:collapse}
+.franchise-page th,.franchise-page td{text-align:left;padding:10px;border-bottom:1px solid rgba(36,28,16,.3);vertical-align:top;overflow-wrap:anywhere}
+.franchise-page .franchise-faq details{border-bottom:1px solid rgba(36,28,16,.3);padding:10px 0}
+.franchise-page .franchise-faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;word-break:keep-all}
+.franchise-page .franchise-draft-notice{font-size:.9rem;color:var(--red);line-height:1.5;overflow-wrap:anywhere}
+.franchise-page-footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:20px clamp(16px,4vw,48px);background:var(--black);color:var(--paper);font-size:.85rem}
+.franchise-page-footer a{color:var(--paper);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+/* inquiry form (also used inside native dialog) */
+.inquiry-form{display:grid;gap:14px;min-width:0;color:#241C10;box-sizing:border-box}
+.inquiry-form *,.inquiry-form *::before,.inquiry-form *::after{box-sizing:border-box}
+.inquiry-form form{display:grid;gap:14px;position:relative}
+.inquiry-demo-notice{margin:0;padding:10px 12px;background:#0B0705;color:#F5EFE2;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
+.inquiry-field{display:grid;gap:6px;min-width:0}
+.inquiry-field>label{font-weight:700;font-size:.95rem}
+.inquiry-field input[type=text],.inquiry-field input[type=tel]{width:100%;min-height:48px;padding:10px 12px;font:inherit;font-size:16px;color:#241C10;background:#fff;border:1px solid #241C10;border-radius:0}
+.inquiry-field input[aria-invalid=true]{border-color:#A10F0B;border-width:2px}
+.inquiry-form input:focus-visible,.inquiry-button:focus-visible{outline:3px solid #A10F0B;outline-offset:2px}
+.inquiry-consent>label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.88rem;line-height:1.5}
+.inquiry-consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#A10F0B}
+.inquiry-error{margin:0;color:#A10F0B;font-size:.85rem;font-weight:700;overflow-wrap:anywhere}
+.inquiry-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.inquiry-button{min-height:48px;padding:12px 18px;font:inherit;font-weight:700;color:#F5EFE2;background:#A10F0B;border:0;cursor:pointer}
+.inquiry-button:disabled{opacity:.6;cursor:progress}
+.inquiry-success{display:grid;gap:12px;padding:14px;border:1px solid #241C10;background:#fff}
+.inquiry-success p{margin:0;font-weight:700;line-height:1.5}
+@media (max-width:430px){.franchise-page-widget{padding:16px}.franchise-page-header nav{gap:8px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){.franchise-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Global entry point is intentionally just one compact button; no auto-opening. */
+.franchise-floating-cta{position:fixed;right:24px;bottom:24px;z-index:65;min-height:48px;padding:12px 24px;border:1px solid #A10F0B;border-radius:0;background:#A10F0B;color:#F5EFE2;font:700 15px/1.5 var(--sans);box-shadow:0 5px 18px rgba(11,7,5,.16);cursor:pointer}.franchise-floating-cta:focus-visible{outline:3px solid #241C10;outline-offset:4px}.public-site .franchise-widget-dialog{width:min(560px,calc(100vw - 24px));padding:36px 28px;max-height:90dvh;overflow-y:auto;background:#F5EFE2;color:#241C10}.public-site .franchise-widget-dialog>h2{font:700 32px/1.3 var(--sans);margin:0 0 10px}.public-site .franchise-widget-dialog>p{font:400 16px/1.7 var(--sans);margin:0 0 20px}.franchise-widget-dialog>.underlined-link{margin-top:24px}.franchise-page{font-family:var(--sans);font-weight:400}.franchise-page-intro h1{font-family:var(--sans);font-weight:700}.franchise-page .franchise-details-body .franchise-draft-block{margin-top:20px}.franchise-page .franchise-details-body .franchise-section-heading{max-width:none}.franchise-page .franchise-facts{margin-top:0}.franchise-page .franchise-supply-flow{margin:0}.franchise-page .franchise-faq{min-width:0}@media(max-width:760px){.franchise-floating-cta{right:14px;bottom:14px;min-height:46px;padding:10px 19px;font-size:14px}.public-site .franchise-widget-dialog{padding:40px 20px 24px}.franchise-page .franchise-details-body .franchise-section-heading{margin-bottom:20px}}
+
+/* v16: direct business-owner email and Kakao links, independent of form submission. */
+.inquiry-other-channels{display:grid;gap:10px;padding-top:18px;margin-top:4px;border-top:1px solid rgba(36,28,16,.25);min-width:0}.inquiry-other-title{margin:0 0 2px;font-size:13px;font-weight:700;line-height:1.5}.inquiry-channel-link{display:grid;gap:3px;min-width:0;min-height:82px;padding:12px 14px;border:1px solid #241C10;background:transparent;color:#241C10;text-decoration:none;overflow-wrap:anywhere}.inquiry-channel-link>span{font-size:12px;font-weight:600;line-height:1.4}.inquiry-channel-link>strong{font-size:15px;line-height:1.5;font-weight:700}.inquiry-channel-link>small{font-size:11px;line-height:1.4}.inquiry-channel-link:hover{background:rgba(161,15,11,.05);border-color:#A10F0B}.inquiry-channel-link:focus-visible{outline:3px solid #A10F0B;outline-offset:3px}.inquiry-channel-note{font-size:11px;line-height:1.6;margin:2px 0 0;overflow-wrap:anywhere}@media(min-width:961px) and (max-height:1000px){.franchise-page-widget{position:static}}
