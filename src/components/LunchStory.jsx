@@ -1,0 +1,3 @@
+import React from 'react';
+import {POP_CONTENT} from '../lib/pop-content.js';
+export default function LunchStory(){const c=POP_CONTENT.lunch;return <section id="lunch" className="pop-lunch" aria-labelledby="lunch-title"><div className="pop-lunch-copy"><p className="eyebrow">{c.eyebrow}</p><h3 id="lunch-title">{c.title}</h3><p className="pop-lunch-intro">{c.intro}</p><ol className="pop-lunch-list">{c.items.map((name,i)=><li key={name}><span aria-hidden="true">0{i+1}</span><h4>{name}</h4></li>)}</ol><p className="pop-lunch-note">{c.note}</p><a className="underlined-link" href="#stores">가까운 매장 확인하기 ↗</a></div><figure><img src="/assets/pop-lunch-v29.jpg" alt="점심메뉴 POP의 전골 음식 이미지" loading="lazy" decoding="async"/></figure></section>}

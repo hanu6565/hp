@@ -1,5 +1,6 @@
 import React,{useState,useEffect,useRef} from 'react';
 import NurukCount from './NurukCount.jsx';
+import {TwoPromises} from './PopStories.jsx';
 
 // v11 누룩 여정: 기존 NurukStory와 같은 props({c,a,off}) / content 키를 사용합니다.
 // 사용자 정정: 누룩 자체를 직접 제조하지 않습니다. 삭제한 제조 안내는 빈 값이면 렌더링하지 않습니다.
@@ -50,7 +51,7 @@ export default function NurukJourney({c,a,off=false}){
    <a className="nuruk-history-source" href={SOURCE_URL} target="_blank" rel="noopener noreferrer">{copy.historySourceLabel} ↗<span className="nj-sr"> (새 창에서 열림)</span></a>
    {(copy.timeTitle||copy.timeBody)&&<div className="nuruk-making-time">{copy.timeTitle&&<h4>{copy.timeTitle}</h4>}{copy.timeBody&&<p>{copy.timeBody}</p>}</div>}
   </>;
-  if(n===2)return <><p>{copy.step2Body}</p><p className="nuruk-depth">{copy.detail}</p></>;
+  if(n===2)return <><p>{copy.step2Body}</p><p className="nuruk-depth">{copy.detail}</p><TwoPromises/></>;
   return <><p>{copy.step3Body}</p><img className="nuruk-finish" src={media.firePhoto} alt="불판에서 완성하는 금막창" loading="lazy" decoding="async"/>{copy.step3Bridge&&<p className="nuruk-to-sauces">{copy.step3Bridge}</p>}</>;
  };
 

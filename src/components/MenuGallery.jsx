@@ -1,4 +1,5 @@
 import React from 'react';
+import LunchStory from './LunchStory.jsx';
 
 export default function MenuGallery({c,a}){
  const items=[{key:'flat',name:c.flatName,body:c.flatDescription,photo:a.menuFlat},{key:'round',name:c.roundName,body:c.roundDescription,photo:a.menuRound},{key:'pork',name:c.porkName,body:c.porkDescription,photo:a.porkPhoto},{key:'neck',name:c.neckName,body:c.neckDescription,photo:a.neckPhoto},{key:'feet',name:c.feetName,body:c.feetDescription,photo:a.feetPhoto}];
@@ -8,6 +9,7 @@ export default function MenuGallery({c,a}){
    <div className="main-menu-grid">{items.map((item,i)=><article key={item.key} className="catalog-item"><div className="catalog-select"><span className="catalog-number">0{i+1}</span><img src={item.photo} alt={item.name+' 실제 메뉴 사진'} loading="lazy"/><h3>{item.name}</h3><p>{item.body}</p></div></article>)}</div>
   </div>
   <div className="side-menu-story"><figure data-reveal><img src={a.ricePhoto} alt="된장술밥 실제 메뉴 사진" loading="lazy"/></figure><div><p className="eyebrow">ON THE SIDE</p><h3>{c.sideTitle}</h3><dl>{[1,2,3].map(n=><div key={n}><dt>{c['side'+n+'Name']}</dt><dd>{c['side'+n+'Body']}</dd></div>)}</dl></div></div>
+  <LunchStory/>
   <p className="chapter-footnote">{c.note}</p>
  </section>;
 }
