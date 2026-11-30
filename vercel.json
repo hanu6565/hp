@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|fonts/|app.bundle.js|styles.css).*)",
+      "source": "/((?!assets/|fonts/|app.bundle.js|styles.css|favicon.ico|apple-touch-icon.png).*)",
       "destination": "/index.html"
     }
   ],
