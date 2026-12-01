@@ -59,3 +59,12 @@ html.user-reduced-motion .pop-promise-reading .pop-promise-keyword,.motion-off .
 @media(prefers-reduced-motion:reduce){.public-site.story-v11 .pop-proofs-story .pop-proof-pair{animation:none!important;transform:none!important;opacity:1!important}}
 html.user-reduced-motion .pop-proofs-story .pop-proof-pair,.motion-off .pop-proofs-story .pop-proof-pair{animation:none!important;transform:none!important;opacity:1!important}
 @media(min-width:901px){.pop-promise-reading-layout{gap:40px}.pop-brand-intro{column-gap:40px}}
+
+/* v43: nuruk salt leads (60% area), two other sauces share the lower row. */
+.pop-sauce-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,3fr) minmax(0,2fr);gap:6px;aspect-ratio:1/1;overflow:hidden;background:var(--paper)}
+.pop-sauce-mosaic-cell{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--black)}
+.pop-sauce-mosaic-cell.is-primary{grid-column:1/-1}
+.pop-sauce-mosaic-cell>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.pop-sauce-mosaic-cell.is-primary>img{object-position:50% 76%}
+.pop-sauce-mosaic-label{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:4px 6px;background:rgba(11,7,5,.86);color:var(--paper);font:500 12px/1.4 var(--sans);letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:760px){.pop-sauce-mosaic{gap:4px}.pop-sauce-mosaic-label{left:4px;top:4px;max-width:calc(100% - 8px);padding:3px 4px;font-size:10px}}
