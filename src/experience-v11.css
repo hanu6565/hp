@@ -104,3 +104,8 @@ html.user-reduced-motion .public-site.story-v11 [data-reveal]{opacity:1!importan
 /* v19: larger desktop header logo; centered caption grouped above dish status. Mobile is unchanged. */
 @media(min-width:761px){.public-site.story-v11>.header .brand img{height:68px;width:auto;max-width:none;display:block}.public-site.story-v11 .hero-pin .hero-caption{left:50%;right:auto;top:76%;bottom:auto;width:max-content;max-width:calc(100% - 48px);padding:0;transform:translateX(-50%);text-align:center}.public-site.story-v11 .hero-pin .hero-caption p{max-width:none;margin:0}.public-site.story-v11 .hero-sequence-status{top:calc(76% + 48px)}}
 @media(min-width:761px) and (max-height:640px){.public-site.story-v11 .hero-pin .hero-caption{top:calc(76% + 16px)}.public-site.story-v11 .hero-sequence-status{top:calc(76% + 60px)}}
+
+/* v41: halve hero travel (1 viewport -> .5 viewport), and bring desktop copy inward. */
+.public-site.story-v11 .vg-hero.hero-sequence{height:calc(var(--hero-vh)*1.5)}
+@media(min-width:761px){.public-site.story-v11 .hero-pin .hero-stage{width:calc(100% - 96px);max-width:1400px;margin:0 auto}.public-site.story-v11 .hero-pin .hero-side.hero-impact{width:calc((100% - var(--hero-dish-size))*.5 - 28px)}.public-site.story-v11 .hero-pin .hero-side-left.hero-impact{left:0;right:auto;text-align:right}.public-site.story-v11 .hero-pin .hero-side-right.hero-impact{right:0;left:auto;text-align:left}}
+@media(min-width:761px) and (min-height:700px){.public-site.story-v11 .hero-pin .hero-caption{top:calc(100px + var(--hero-dish-size) + 24px)}.public-site.story-v11 .hero-sequence-status{top:calc(100px + var(--hero-dish-size) + 68px)}}
