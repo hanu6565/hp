@@ -3,7 +3,7 @@
    본문 텍스트는 활성/비활성과 관계없이 항상 opacity 1. reveal은 제목(h2)과 대표사진(.nj-photo)만. */
 .nuruk-journey{--nj-top:116px;--nj-read-gap:24px}
 .nuruk-journey .nj-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.nuruk-journey .nj-layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:100px;align-items:start}
+.nuruk-journey .nj-layout{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 
 /* 왼쪽 레일: 사진 -> 48 -> 3단계 읽기 위치 */
 .nuruk-journey .nj-rail{position:sticky;top:var(--nj-top);min-width:0}
@@ -30,12 +30,12 @@
 
 /* 오른쪽 본문: 번호 + 세로선 */
 .nuruk-journey .nj-chapters{min-width:0}
-.nuruk-journey .nj-step{position:relative;min-height:350px;padding:32px 0 65px 64px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--nj-top) + var(--nj-read-gap))}
+.nuruk-journey .nj-step{position:relative;min-height:0;padding:28px 0 34px 64px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--nj-top) + var(--nj-read-gap))}
 .nuruk-journey .nj-step::before{content:"";position:absolute;left:18px;top:76px;bottom:0;width:1px;background:var(--line);transition:background-color .25s ease}
 .nuruk-journey .nj-step[data-active="true"]::before{left:17px;width:3px;background:var(--red)}
 .nuruk-journey .nj-step-number{position:absolute;left:0;top:30px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-family:var(--serif);font-size:17px;line-height:1;color:rgba(36,28,16,.6);transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 .nuruk-journey .nj-step[data-active="true"] .nj-step-number{background:var(--red);border-color:var(--red);color:var(--paper)}
-.nuruk-journey .nj-step h3{font-size:30px;line-height:1.45;font-weight:600;margin:0 0 26px;color:var(--ink)}
+.nuruk-journey .nj-step h3{font-size:clamp(34px,3.3vw,42px);line-height:1.38;font-weight:700;letter-spacing:-.03em;margin:0 0 18px;color:var(--ink)}
 .nuruk-journey .nj-step p{font-size:19px;line-height:1.95;margin:0;opacity:1}
 .nuruk-journey .nj-step .nuruk-depth{margin-top:25px;color:var(--red)}
 .nuruk-journey .nj-step .nuruk-history-source{display:inline-block;margin-top:15px}
@@ -46,7 +46,7 @@
 .nuruk-journey .nj-step:focus-visible,.nuruk-journey .nj-step[data-jump-focus="true"]:focus{outline:2px solid var(--red);outline-offset:6px}
 
 @media(max-width:1100px) and (min-width:761px){
- .nuruk-journey .nj-layout{gap:45px}
+ .nuruk-journey .nj-layout{gap:32px}
  .nuruk-journey .nj-step{padding-left:56px}
  .nuruk-journey .nj-progress-button{font-size:14px;gap:6px}
 }
@@ -70,17 +70,34 @@
  .nuruk-journey .nj-progress ol{gap:8px}
  .nuruk-journey .nj-progress-button{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0 6px;font-size:14px}
  .nuruk-journey .nj-progress-num{font-size:16px}
- .nuruk-journey .nj-step{min-height:0;padding:25px 0 50px 48px}
+ .nuruk-journey .nj-step{min-height:0;padding:24px 0 30px 48px}
  .nuruk-journey .nj-step::before{left:15px;top:62px}
  .nuruk-journey .nj-step[data-active="true"]::before{left:14px}
  .nuruk-journey .nj-step-number{top:22px;width:32px;height:32px;font-size:15px}
- .nuruk-journey .nj-step h3{font-size:25px;margin:0 0 20px}
+ .nuruk-journey .nj-step h3{font-size:clamp(28px,8vw,32px);line-height:1.38;margin:0 0 14px}
  .nuruk-journey .nj-step p{font-size:17px}
  .nuruk-journey .nj-step .nuruk-making-time{margin-top:27px;padding-top:23px}
  .nuruk-journey .nj-step .nuruk-making-time h4{font-size:20px}
  .nuruk-journey .nj-step .nuruk-finish{height:230px}
  .nuruk-journey .nj-step:focus-visible,.nuruk-journey .nj-step[data-jump-focus="true"]:focus{outline-offset:4px}
 }
+
+/* 자세히 보기 (native details) */
+.nuruk-journey .nj-step .nj-more{margin:0}
+.nuruk-journey .nj-step .nj-more-summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 2px;cursor:pointer;list-style:none;font-size:16px;line-height:1.4;font-weight:600;color:var(--red);border-bottom:1px solid var(--red);-webkit-tap-highlight-color:transparent}
+.nuruk-journey .nj-step .nj-more-summary::-webkit-details-marker{display:none}
+.nuruk-journey .nj-step .nj-more-summary::marker{content:""}
+.nuruk-journey .nj-step .nj-more-summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease}
+.nuruk-journey .nj-step .nj-more[open]>.nj-more-summary::after{transform:rotate(-135deg) translate(-2px,-1px)}
+.nuruk-journey .nj-step .nj-more-summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nuruk-journey .nj-step .nj-more-open,.nuruk-journey .nj-step .nj-more[open] .nj-more-closed{display:none}
+.nuruk-journey .nj-step .nj-more[open] .nj-more-open{display:inline}
+.nuruk-journey .nj-step .nj-more-body{padding-top:18px}
+.nuruk-journey .nj-step .nj-more[open]>.nj-more-body{animation:nj-more-in .18s ease-out}
+@keyframes nj-more-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.nuruk-journey.nj-motion-off .nj-more-summary::after,.nuruk-journey.nj-motion-off .nj-more-body{transition:none!important;animation:none!important}
+html.user-reduced-motion .nuruk-journey .nj-more-summary::after,html.user-reduced-motion .nuruk-journey .nj-more-body{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.nuruk-journey .nj-more-summary::after,.nuruk-journey .nj-more-body{transition:none!important;animation:none!important}}
 
 /* 모션 축소(시스템/사용자): 전환 없음, 즉시 표시 */
 .nuruk-journey.nj-motion-off .nj-progress-button,.nuruk-journey.nj-motion-off .nj-progress-num,.nuruk-journey.nj-motion-off .nj-step::before,.nuruk-journey.nj-motion-off .nj-step-number{transition:none!important}
@@ -90,3 +107,7 @@ html.user-reduced-motion .nuruk-journey [data-reveal]{opacity:1!important;transf
  .nuruk-journey .nj-progress-button,.nuruk-journey .nj-progress-num,.nuruk-journey .nj-step::before,.nuruk-journey .nj-step-number{transition:none!important}
  .nuruk-journey [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* v41: bring the introduction and its evidence closer, not just the two columns. */
+@media(min-width:901px){.public-site.story-v11 .nuruk-journey{padding:88px 48px}.public-site.story-v11 .nuruk-journey .chapter-heading{max-width:1160px;display:grid;grid-template-columns:1.3fr 1fr;gap:14px 40px;align-items:end;margin:0 auto 36px}.public-site.story-v11 .nuruk-journey .chapter-heading>.eyebrow{grid-column:1/-1;margin:0 0 4px}.public-site.story-v11 .nuruk-journey .chapter-heading .brand-heading{font-size:clamp(42px,4vw,56px);line-height:1.25;letter-spacing:-.04em;margin:0}.public-site.story-v11 .nuruk-journey .chapter-heading .chapter-intro{font-size:18px;line-height:1.8;margin:0;max-width:450px}}
+@media(max-width:760px){.public-site.story-v11 .nuruk-journey{padding-top:64px;padding-bottom:64px}.public-site.story-v11 .nuruk-journey .chapter-heading{margin-bottom:28px}}

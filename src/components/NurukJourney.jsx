@@ -45,14 +45,19 @@ export default function NurukJourney({c,a,off=false}){
   lockTimer.current=setTimeout(()=>{lock.current=0;scheduleRef.current?.()},off?120:LOCK_MS);
  };
 
+ const more=(n,children)=><details className="nj-more" id={'nuruk-step-'+n+'-more'}>
+  <summary className="nj-more-summary"><span className="nj-more-closed">자세히 보기</span><span className="nj-more-open">접기</span><span className="nj-sr"> ({n}단계 상세 내용)</span></summary>
+  <div className="nj-more-body">{children}</div>
+ </details>;
+
  const stepBody=n=>{
-  if(n===1)return <>
+  if(n===1)return more(1,<>
    <p>{copy.step1Body}</p>
    <a className="nuruk-history-source" href={SOURCE_URL} target="_blank" rel="noopener noreferrer">{copy.historySourceLabel} ↗<span className="nj-sr"> (새 창에서 열림)</span></a>
    {(copy.timeTitle||copy.timeBody)&&<div className="nuruk-making-time">{copy.timeTitle&&<h4>{copy.timeTitle}</h4>}{copy.timeBody&&<p>{copy.timeBody}</p>}</div>}
-  </>;
-  if(n===2)return <><p>{copy.step2Body}</p><p className="nuruk-depth">{copy.detail}</p><TwoPromises/></>;
-  return <><p>{copy.step3Body}</p><img className="nuruk-finish" src={media.firePhoto} alt="불판에서 완성하는 금막창" loading="lazy" decoding="async"/>{copy.step3Bridge&&<p className="nuruk-to-sauces">{copy.step3Bridge}</p>}</>;
+  </>);
+  if(n===2)return more(2,<><p>{copy.step2Body}</p><p className="nuruk-depth">{copy.detail}</p><TwoPromises/></>);
+  return more(3,<><p>{copy.step3Body}</p><img className="nuruk-finish" src={media.firePhoto} alt="불판에서 완성하는 금막창" loading="lazy" decoding="async"/>{copy.step3Bridge&&<p className="nuruk-to-sauces">{copy.step3Bridge}</p>}</>);
  };
 
  return <section ref={sectionRef} className={'nuruk-story nuruk-journey brand-chapter'+(off?' nj-motion-off':'')} id="nuruk" aria-label="스크롤로 읽는 누룩 이야기" data-active-step={active}>
