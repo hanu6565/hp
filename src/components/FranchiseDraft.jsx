@@ -13,7 +13,7 @@ export default function FranchiseDraft({c,a,onInquire}){
     <p className="franchise-draft-notice">{c.sampleNotice}</p>
     <a className="underlined-link franchise-inquiry-link" href="/franchise" onClick={e=>{e.preventDefault();onInquire?.()}}>{c.ctaLabel||'가맹문의'} ↗</a>
    </div>
-   <figure className="franchise-window" data-reveal><picture className="franchise-interior-picture"><source media="(max-width:760px)" srcSet={a.interiorMobilePhoto||a.interiorPhoto}/><img src={a.interiorPhoto} alt="금막창의 실제 매장 공간: 테이블과 전용 불판" width="1600" height="1067" loading="lazy" decoding="async"/></picture><figcaption>금막창 실제 매장 공간</figcaption></figure>
+   <figure className="franchise-window" data-reveal><picture className="franchise-interior-picture"><source media="(max-width:760px)" srcSet={a.interiorMobilePhoto||a.interiorPhoto}/><img src={a.interiorPhoto} alt="금막창의 실제 매장 공간: 테이블과 전용 불판" width="1600" height="1067" loading="lazy" decoding="async"/></picture></figure>
   </div>
  </section>;
 }
